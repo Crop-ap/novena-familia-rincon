@@ -1,0 +1,99 @@
+@font-face{font-family:Gloock;src:url(fuentes/gloock.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Anton;src:url(fuentes/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Literata;src:url(fuentes/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Literata;src:url(fuentes/literata-italica.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+:root{color-scheme:light;--noche:#2b2a5a;--musgo:#24492c;--prado:#3d6b35;--teja:#b8432a;--cal:#fdfbf3;--luz:#ffd76a;--hoja:#e3ecd6;--tinta:#1f2a20;--suave:#586353;--letra:1}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cal);color:var(--tinta);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip;padding-bottom:96px}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0 0 1em}a{color:inherit}main:focus{outline:0}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teja);outline-offset:3px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 28px;border:0;border-radius:99px;background:var(--teja);color:#fff;font-weight:650;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer}
+.boton.claro{background:var(--hoja);color:var(--musgo)}
+
+/* Menú flotante */
+#menu{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;display:flex;gap:4px;padding:6px;border-radius:99px;background:var(--noche);color:#fff;box-shadow:0 6px 22px #1b1a3d55}
+#menu a{min-height:46px;display:grid;place-items:center;padding:0 24px;border-radius:99px;text-decoration:none;font-size:16px;font-weight:600}
+#menu a[aria-current]{background:var(--luz);color:var(--noche)}
+.rezando #menu{display:none}
+
+/* Pesebre */
+.arriba{background:var(--musgo)}
+.portada{position:relative;background:linear-gradient(#2b2a5a,#54437f 34%,#a9637f 47%);overflow:hidden;color:#fff}
+.portada h1{position:absolute;z-index:1;inset:26px 16px auto;text-align:center;font-size:clamp(32px,9.6vw,46px);pointer-events:none}
+.portada svg{display:block;width:100%;max-width:560px;margin:34px auto 0;overflow:visible}
+.casa{cursor:pointer}.casa text{font:400 17px Gloock,serif;fill:#fff;text-anchor:middle}
+.casa .ventana{fill:#54574f}.casa.prendida .ventana{fill:var(--luz)}
+.casa .halo{opacity:0}.casa.prendida .halo{opacity:.5}
+.casa:focus-visible{outline:0}.casa:focus-visible .toque{stroke:#fff;stroke-width:3}
+.estrella{transform-box:fill-box;transform-origin:center;animation:brillo 4s ease-in-out infinite}
+@keyframes brillo{50%{transform:scale(1.18)}}
+.hoy{color:#fff;text-align:center;padding:14px 20px 14px}
+.hoy h2{font-size:34px;margin-bottom:8px}.hoy p{margin:0;color:#dfe9d4}
+.entrar{position:sticky;bottom:84px;z-index:3;padding:14px 20px 10px;text-align:center}
+.entrar .boton{min-width:min(100%,290px);box-shadow:0 6px 20px #0f2415aa}
+.loma{display:block;width:100%;height:50px;margin-top:-1px;fill:var(--musgo)}
+
+/* Los nueve días, de lado a lado del camino */
+.camino{max-width:520px;margin:auto;padding:18px 20px 20px}
+.camino h2{font-size:34px;text-align:center;margin-bottom:22px}
+.camino ol{list-style:none;margin:0;padding:0}
+.camino li{position:relative;height:104px}
+.camino li:not(:last-child)::after{content:"";position:absolute;z-index:-1;left:36px;right:36px;top:36px;height:104px;border:0 dashed #d9bd88;border-width:5px 5px 0 0;border-radius:0 70px 0 0;-webkit-mask:linear-gradient(90deg,#0000 0,#0000 30%,#000 30%);mask:linear-gradient(90deg,#0000 0,#0000 30%,#000 30%)}
+.camino li:nth-child(even):not(:last-child)::after{border-width:5px 0 0 5px;border-radius:70px 0 0 0;-webkit-mask:linear-gradient(270deg,#0000 0,#0000 30%,#000 30%);mask:linear-gradient(270deg,#0000 0,#0000 30%,#000 30%)}
+.camino a{display:flex;align-items:center;gap:14px;width:fit-content;max-width:86%;text-decoration:none;background:var(--cal);border-radius:99px;padding-right:14px}
+.camino li:nth-child(even) a{flex-direction:row-reverse;margin-left:auto;text-align:right;padding:0 0 0 14px}
+.camino b{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--c);color:#fff;font:400 29px/1 Gloock,serif}
+.camino .es-hoy b{box-shadow:0 0 0 5px var(--cal),0 0 0 10px var(--luz)}
+.camino span{font-size:19px;font-weight:600;line-height:1.25}.camino small{display:block;font-size:15px;font-weight:400;color:var(--suave)}
+.nota{font-size:14px;color:var(--suave);text-align:center;text-wrap:balance;margin:14px 0 0}
+
+/* Rezo */
+.franja{position:sticky;top:0;z-index:4;background:var(--noche);color:#fff;padding:8px 14px 20px;border-radius:0 0 50% 50%/0 0 26px 26px}
+.franja>div{max-width:640px;margin:auto;display:flex;align-items:center;gap:6px}
+.franja strong{flex:1;font:400 20px/1.2 Gloock,serif;text-align:center}
+.franja button,.franja a{min-width:46px;min-height:44px;display:grid;place-items:center;background:none;border:0;border-radius:99px;color:#fff;cursor:pointer;text-decoration:none;font-weight:600}
+.velas{justify-content:center;gap:16px!important;margin-top:2px!important}
+.velas i{width:11px;height:11px;border-radius:50%;background:#5c5a91}.velas i.si{background:var(--luz);box-shadow:0 0 10px #ffd76a99}
+.rezo{max-width:640px;margin:auto;padding:26px 22px 130px}
+.rezo h1{font-size:35px;margin-bottom:12px}
+.texto{font-size:calc(19px*var(--letra));line-height:1.65}
+.texto.prosa{text-wrap:pretty}
+.verso{white-space:pre-line}
+.rezar{margin-top:30px;padding:24px 22px 16px;background:var(--hoja);border-radius:44px 30px 48px 26px/34px 46px 30px 44px}
+.rezar>p{font-weight:650;color:var(--musgo);margin-bottom:8px}
+summary{cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}
+.rezar summary{display:inline-flex;align-items:center;min-height:46px;padding:4px 20px;margin:5px 0;border-radius:99px;background:var(--cal)}
+.rezar details[open] summary{background:var(--musgo);color:#fff;margin-bottom:12px}
+.coro{margin:24px 0 30px;padding:24px 26px;background:var(--musgo);color:#fff;border-radius:52px 36px 56px 30px/40px 56px 34px 52px;font-weight:600}
+.estrofa{margin:30px 0}.estrofa p{margin:0}
+.responde{margin-top:8px!important;font-weight:700;color:var(--teja);text-wrap:balance}
+.pasos{position:fixed;inset:auto 0 0;z-index:4;padding:34px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#fdfbf300,#fdfbf3 46%);pointer-events:none}
+.pasos>div{max-width:600px;margin:auto;display:flex;gap:10px;justify-content:center}.pasos .boton{flex:1;pointer-events:auto;padding-inline:18px}.pasos .claro{flex:0 1 auto}
+.fin{text-align:center}.fin .boton{margin:6px}
+
+/* Memes, como fotos puestas a mano */
+.meme{display:block;position:relative;width:100%;margin:6px 0 30px;padding:0;border:0;background:#15170f;overflow:hidden;container-type:inline-size;border-radius:26px 20px 28px 22px;transform:rotate(-1.4deg)}
+.meme.der{transform:rotate(1.4deg);border-radius:20px 28px 22px 26px}
+button.meme{cursor:zoom-in}
+.meme img{display:block;width:100%;height:auto}.meme svg{display:block;width:100%}
+.meme span{position:absolute;inset-inline:5%;text-align:center;font:400 clamp(19px,7.2cqw,42px)/1.12 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;-webkit-text-stroke:.16em #000;paint-order:stroke fill;text-wrap:balance}
+.meme .arr{top:12px}.meme .aba{bottom:12px}
+#visor{border:0;padding:0;background:none;color:#fff;max-width:94vw;max-height:96vh;text-align:center}
+#visor::backdrop{background:#15143ae6}#visor img{display:block;max-width:94vw;max-height:80vh;margin:auto;border-radius:30px}
+#visor p:empty{display:none}#visor button{min-height:50px;margin:14px;padding:0 28px;border:0;border-radius:99px;background:var(--luz);color:var(--noche);font-weight:650;cursor:pointer}
+
+/* Villancicos */
+.cielo{background:var(--noche);color:#fff;text-align:center;padding:38px 20px 52px;border-radius:0 0 50% 50%/0 0 44px 44px}
+.cielo h1{font-size:42px}
+.cantos{max-width:600px;margin:auto;padding:26px 20px 20px}.cantos h2{font-size:28px;margin:40px 0 6px}
+.canto{margin-bottom:14px;background:color-mix(in srgb,var(--c) 14%,var(--cal));border-radius:42px 32px 44px 30px}
+.canto summary{display:flex;align-items:center;gap:14px;min-height:70px;padding:10px 22px 10px 12px;font:400 23px/1.2 Gloock,serif}
+.canto summary::before{content:"";flex:none;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff9 0 12%,#fff0 13%),var(--c)}
+.canto small{display:block;padding:0 24px;font-size:14px;color:var(--suave)}.canto .texto{padding:14px 20px 14px 24px;font-size:calc(17px*var(--letra))}
+.estribillo{font-weight:700;color:color-mix(in srgb,var(--c) 72%,#000)}
+.bolas{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.bolas a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 20px 6px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,var(--cal));text-decoration:none;font-weight:600}
+.bolas a::before{content:"";width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff9 0 12%,#fff0 13%),var(--c)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
